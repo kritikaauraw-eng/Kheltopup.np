@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KhelTopUp.np — Instant Game Top-Up Store Nepal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              925: '#0a0f1d',
+              950: '#060913',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #060913;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Custom subtle grid & radial glow */
+    .hero-bg {
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.10), transparent 38%),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.4), #060913);
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .glass-card-hover {
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.18);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060913;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .animate-pulse-slow {
+      animation: pulseGlow 2.4s infinite;
+    }
+  </style>
+</head>
+<body class="hero-bg min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Top Promo Ticker Banner -->
+  <div class="bg-gradient-to-r from-emerald-950/90 via-slate-900 to-cyan-950/90 border-b border-emerald-500/20 text-xs py-2 px-4 text-center">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-slate-300">
+      <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        Instant Top-Up 24/7
+      </span>
+      <span class="hidden sm:inline text-slate-600">•</span>
+      <span>100% Safe & Official UID Recharge</span>
+      <span class="hidden sm:inline text-slate-600">•</span>
+      <span class="text-amber-300 font-medium">Use code <code class="bg-amber-500/15 border border-amber-400/30 px-1.5 py-0.5 rounded text-amber-200 font-bold">NEPAL10</code> for 10% OFF!</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 glass-card border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 p-0.5 shadow-lg shadow-emerald-500/20">
+          <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+            <svg class="w-5 h-5 text-emerald-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1">
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">KhelTopUp</span>
+            <span class="text-xs font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">.np</span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block leading-none">Nepal's Trusted Gaming Store</p>
+        </div>
+      </a>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Currency Pill -->
+        <div class="hidden xs:flex sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/70 text-xs font-semibold text-slate-200">
+          <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-600 text-[9px] font-black text-white">NP</span>
+          <span>NPR रु</span>
+        </div>
+
+        <!-- Track Order Button -->
+        <button onclick="openTrackOrderModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 hover:border-emerald-500/40 text-xs sm:text-sm font-semibold text-slate-100 transition-all shadow-sm">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+          <span>Track Order</span>
+          <span id="orderCountBadge" class="hidden px-1.5 py-0.2 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-extrabold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- Section 1: Popular Games Grid -->
+    <section aria-labelledby="games-heading">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-1">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z"/></svg>
+            Direct Instant Delivery
+          </div>
+          <h1 id="games-heading" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+            Choose Your Game
+          </h1>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400">Select a title below to load official NPR packages</p>
+      </div>
+
+      <!-- Games Grid -->
+      <div id="gamesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Section 2: Step-by-Step Top-Up Form + Sticky Summary -->
+    <section id="topupSection" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column: 4-Step Configuration (8 cols on lg) -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- Selected Game Banner -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 border-l-4 border-l-emerald-500">
+          <div class="flex items-center gap-3.5">
+            <div id="activeGameIcon" class="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-lg"></div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="activeGameTitle" class="text-lg sm:text-xl font-extrabold text-white">Free Fire</h2>
+                <span id="activeGamePublisher" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Garena</span>
+              </div>
+              <p id="activeGameSubtitle" class="text-xs sm:text-sm text-slate-400 mt-0.5">Instant UID Top-Up • No Login Password Needed</p>
+            </div>
+          </div>
+          <div class="hidden sm:flex flex-col items-end text-right">
+            <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Auto-Delivery
+            </span>
+            <span class="text-[11px] text-slate-400 mt-1">Avg. time: ~10 secs</span>
+          </div>
+        </div>
+
+        <!-- STEP 1: Enter Player Details -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-emerald-500 text-slate-950 font-black text-sm flex items-center justify-center shadow-md shadow-emerald-500/25">1</span>
+              <h3 class="text-base sm:text-lg font-bold text-white">Enter Player Details</h3>
+            </div>
+            <!-- Helper Tooltip Trigger -->
+            <button type="button" onclick="toggleUidHelper()" class="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-400 hover:text-cyan-300 transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>How to find ID?</span>
+            </button>
+          </div>
+
+          <!-- Collapsible Helper Box -->
+          <div id="uidHelperBox" class="hidden mb-4 p-3.5 rounded-xl bg-cyan-950/40 border border-cyan-500/25 text-xs text-cyan-100 leading-relaxed">
+            <p id="uidHelperText">Open Free Fire, tap your profile avatar in the top-left corner. Your numeric Player UID is displayed right below your nickname.</p>
+          </div>
+
+          <!-- Dynamic Input Fields Container -->
+          <div id="playerInputsContainer" class="space-y-3">
+            <!-- Populated dynamically based on selected game -->
+          </div>
+
+          <!-- Verified Player Pill -->
+          <div id="verifiedPlayerBanner" class="hidden mt-3.5 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Account Verified</p>
+                <p class="text-sm font-bold text-white">IGN: <span id="verifiedNickname" class="text-emerald-300">PRO_GAMER_NP</span></p>
+              </div>
+            </div>
+            <span class="text-xs font-mono text-slate-300 bg-slate-900/80 px-2.5 py-1 rounded-lg border border-slate-700" id="verifiedRegion">Server: Nepal / SG</span>
+          </div>
+        </div>
+
+        <!-- STEP 2: Select Recharge Amount -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-emerald-500 text-slate-950 font-black text-sm flex items-center justify-center shadow-md shadow-emerald-500/25">2</span>
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-white">Select Recharge Package</h3>
+              </div>
+            </div>
+            <span id="currencyUnitBadge" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/25">
+              Diamonds
+            </span>
+          </div>
+
+          <!-- Packages Grid -->
+          <div id="packagesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- STEP 3: Select Payment Method -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-emerald-500 text-slate-950 font-black text-sm flex items-center justify-center shadow-md shadow-emerald-500/25">3</span>
+              <h3 class="text-base sm:text-lg font-bold text-white">Select Payment Method</h3>
+            </div>
+            <span class="text-xs text-slate-400">0% Extra Fee</span>
+          </div>
+
+          <div id="paymentMethodsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- STEP 4: Contact & Promo Code -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-8 rounded-xl bg-emerald-500 text-slate-950 font-black text-sm flex items-center justify-center shadow-md shadow-emerald-500/25">4</span>
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-white">Contact & Promo Code <span class="text-xs font-normal text-slate-400">(Optional)</span></h3>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Phone / WhatsApp -->
+            <div>
+              <label for="contactInput" class="block text-xs font-semibold text-slate-300 mb-1.5">WhatsApp / Phone Number (For Receipt)</label>
+              <div class="relative flex items-center">
+                <span class="absolute left-3 text-xs font-bold text-slate-400 select-none">+977</span>
+                <input id="contactInput" type="tel" maxlength="10" placeholder="98XXXXXXXX" class="w-full pl-14 pr-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm text-white placeholder-slate-500 outline-none transition-all" />
+              </div>
+            </div>
+
+            <!-- Promo Code -->
+            <div>
+              <label for="promoInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Promo Code (Try <span class="text-amber-300 font-bold">NEPAL10</span>)</label>
+              <div class="flex gap-2">
+                <input id="promoInput" type="text" placeholder="Enter code" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm text-white uppercase placeholder-slate-500 outline-none transition-all" />
+                <button type="button" id="applyPromoBtn" onclick="applyPromoCode()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-emerald-600 text-xs font-bold text-white border border-slate-700 hover:border-emerald-500 transition-all shrink-0">
+                  Apply
+                </button>
+              </div>
+              <p id="promoFeedback" class="text-[11px] mt-1.5 hidden"></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Sticky Order Summary (4 cols on lg) -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-22 space-y-4">
+        <div class="glass-card rounded-2xl p-5 sm:p-6 border border-slate-700/70 shadow-2xl">
+          <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-800">
+            <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+              Order Summary
+            </h3>
+            <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">Instant</span>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400">Selected Game</span>
+              <span id="summaryGame" class="font-bold text-white">Free Fire</span>
+            </div>
+
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400">Player ID / Account</span>
+              <span id="summaryPlayer" class="font-mono text-xs font-semibold text-slate-300 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">Not entered</span>
+            </div>
+
+            <div class="flex justify-between items-start gap-2">
+              <span class="text-slate-400 shrink-0">Package</span>
+              <span id="summaryPackage" class="font-semibold text-amber-300 text-right">Select a package</span>
+            </div>
+
+            <div class="flex justify-between items-center">
+              <span class="text-slate-400">Payment Method</span>
+              <span id="summaryPayment" class="font-semibold text-slate-200">eSewa</span>
+            </div>
+
+            <div id="summaryDiscountRow" class="hidden flex justify-between items-center text-emerald-400">
+              <span>Promo Discount (<span id="summaryPromoLabel">NEPAL10</span>)</span>
+              <span id="summaryDiscount">- Rs. 0</span>
+            </div>
+
+            <div class="pt-3.5 mt-3.5 border-t border-slate-800 flex items-baseline justify-between">
+              <div>
+                <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold block">Total Payable</span>
+                <span class="text-[11px] text-slate-500">Inclusive of all taxes</span>
+              </div>
+              <div class="text-right">
+                <span id="summaryTotal" class="text-2xl font-black text-emerald-400">Rs. 0</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="initiateCheckout()" class="mt-5 w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+            <span>Buy Now</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+
+          <!-- Trust Badges -->
+          <div class="mt-4 pt-4 border-t border-slate-800/80 grid grid-cols-3 gap-2 text-center text-[11px] text-slate-400">
+            <div class="bg-slate-900/70 rounded-lg p-2">
+              <span class="block text-emerald-400 font-bold">100%</span>
+              Official
+            </div>
+            <div class="bg-slate-900/70 rounded-lg p-2">
+              <span class="block text-cyan-400 font-bold">24/7</span>
+              Support
+            </div>
+            <div class="bg-slate-900/70 rounded-lg p-2">
+              <span class="block text-amber-400 font-bold">Instant</span>
+              Delivery
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Section 3: Collapsible FAQ Section -->
+    <section class="glass-card rounded-2xl p-5 sm:p-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">Frequently Asked Questions</h2>
+          <p class="text-xs sm:text-sm text-slate-400">Everything you need to know about topping up on KhelTopUp.np</p>
+        </div>
+        <span class="text-xs text-emerald-400 font-semibold">Need help? WhatsApp: +977-9800000000</span>
+      </div>
+
+      <div class="space-y-3" id="faqContainer">
+        <!-- FAQ 1 -->
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 font-semibold text-sm text-slate-100 hover:text-emerald-400 transition-colors">
+            <span>How fast will I receive my Diamonds / UC after payment?</span>
+            <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="hidden px-4 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
+            99% of orders on KhelTopUp.np are delivered automatically within <strong class="text-slate-200">5 to 15 seconds</strong> once your eSewa, Khalti, IME Pay, or Fonepay QR payment is confirmed.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 font-semibold text-sm text-slate-100 hover:text-emerald-400 transition-colors">
+            <span>Is it safe to share my Player UID? Do you ask for my password?</span>
+            <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="hidden px-4 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
+            We <strong class="text-emerald-400">never</strong> ask for your game login email or password. All top-ups are processed via official publisher APIs using only your public Player UID / Riot ID, keeping your account 100% secure and ban-free.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 font-semibold text-sm text-slate-100 hover:text-emerald-400 transition-colors">
+            <span>What happens if I enter a wrong UID or want a refund?</span>
+            <svg class="w-4 h-4 text-slate-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="hidden px-4 pb-4 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 pt-3">
+            Always use our <strong class="text-slate-200">"Verify ID"</strong> button before completing checkout to confirm your in-game nickname. Since digital top-ups are delivered instantly and cannot be reversed once credited to an account, orders sent to a valid UID entered by the user are non-refundable.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/90 py-6 px-4 mt-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-extrabold text-white">KhelTopUp<span class="text-emerald-400">.np</span></span>
+        <span>•</span>
+        <span>Made for Nepali Gamers 🇳🇵</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <span>Supported Wallets:</span>
+        <span class="font-bold text-emerald-400">eSewa</span>
+        <span class="font-bold text-purple-400">Khalti</span>
+        <span class="font-bold text-rose-400">IME Pay</span>
+        <span class="font-bold text-red-400">Fonepay</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: Payment Gateway / QR Checkout & Success Receipt  -->
+  <!-- ========================================================= -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="glass-card border border-slate-700 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl transform transition-all">
+
+      <!-- View A: QR Payment Gateway -->
+      <div id="paymentGatewayView" class="p-5 sm:p-6">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span id="modalWalletBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wide bg-emerald-500/20 text-emerald-300">eSewa QR</span>
+            <span class="text-xs font-mono text-slate-400" id="modalOrderId">#KTU-84920</span>
+          </div>
+          <button type="button" onclick="closeCheckoutModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="text-center mt-4">
+          <p class="text-xs text-slate-400">Merchant: <strong class="text-slate-200">KHELTOPUP DIGITAL PVT. LTD.</strong></p>
+          <div class="mt-1 text-3xl font-black text-white" id="modalPayableAmount">Rs. 135</div>
+          <p class="text-xs text-emerald-400 mt-0.5" id="modalPackageDesc">Free Fire • 115 Diamonds</p>
+        </div>
+
+        <!-- Generated Crisp SVG QR Code Box -->
+        <div class="my-5 flex flex-col items-center">
+          <div class="p-3.5 bg-white rounded-2xl shadow-lg border-4 border-slate-800 relative">
+            <div id="qrSvgContainer" class="w-44 h-44 flex items-center justify-center"></div>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-2.5 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            Scan with <span id="modalScanWalletName" class="font-bold text-slate-200">eSewa / Fonepay</span> App to pay
+          </p>
+        </div>
+
+        <!-- Order Mini Recap -->
+        <div class="bg-slate-900/90 rounded-xl p-3 text-xs space-y-1.5 border border-slate-800 mb-4">
+          <div class="flex justify-between">
+            <span class="text-slate-400">Player ID:</span>
+            <span class="font-mono font-bold text-slate-200" id="modalPlayerSummary">123456789</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Nickname:</span>
+            <span class="font-bold text-emerald-400" id="modalNicknameSummary">PRO_GAMER_NP</span>
+          </div>
+        </div>
+
+        <!-- Simulate Payment Success Button -->
+        <button type="button" onclick="simulatePaymentSuccess()" class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Simulate Payment Success</span>
+        </button>
+      </div>
+
+      <!-- View B: Order Receipt / Success Screen -->
+      <div id="paymentSuccessView" class="hidden p-6 text-center">
+        <div class="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-400 text-emerald-400 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/20">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold mb-2">Top-Up Delivered in 11s!</span>
+        <h3 class="text-xl font-black text-white">Payment Successful</h3>
+        <p class="text-xs text-slate-400 mt-1">Your in-game currency has been credited instantly.</p>
+
+        <div class="mt-5 bg-slate-900/95 rounded-2xl p-4 border border-slate-800 text-left space-y-2.5 text-xs">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+            <span class="text-slate-400">Order ID</span>
+            <div class="flex items-center gap-1.5">
+              <span id="receiptOrderId" class="font-mono font-extrabold text-white">#KTU-84920</span>
+              <button type="button" onclick="copyReceiptOrderId()" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-cyan-300 transition-colors">Copy</button>
+            </div>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Game</span>
+            <span id="receiptGame" class="font-bold text-slate-200">Free Fire</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Player</span>
+            <span id="receiptPlayer" class="font-semibold text-emerald-400">PRO_GAMER_NP</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Package</span>
+            <span id="receiptPackage" class="font-semibold text-amber-300">115 Diamonds</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Paid Via</span>
+            <span id="receiptWallet" class="font-semibold text-slate-200">eSewa</span>
+          </div>
+          <div class="flex justify-between pt-2 border-t border-slate-800 text-sm">
+            <span class="font-bold text-slate-300">Amount Paid</span>
+            <span id="receiptTotal" class="font-black text-emerald-400">Rs. 135</span>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <button type="button" onclick="closeCheckoutModal(); openTrackOrderModal();" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-700 transition-colors">
+            View in History
+          </button>
+          <button type="button" onclick="closeCheckoutModal()" class="py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs font-extrabold text-slate-950 transition-colors">
+            Done
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: Track Order History Modal                        -->
+  <!-- ========================================================= -->
+  <div id="trackOrderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div class="glass-card border border-slate-700 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col max-h-[85vh]">
+      <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Track & Recent Orders</h3>
+          <p class="text-xs text-slate-400">Live status of your KhelTopUp.np transactions</p>
+        </div>
+        <button type="button" onclick="closeTrackOrderModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Search Order Input -->
+      <div class="p-4 bg-slate-900/60 border-b border-slate-800">
+        <div class="flex gap-2">
+          <input id="trackSearchInput" type="text" oninput="renderOrderHistory()" placeholder="Search Order ID (e.g., KTU-84920) or Player ID..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 focus:border-emerald-500 text-xs sm:text-sm text-white placeholder-slate-500 outline-none" />
+        </div>
+      </div>
+
+      <!-- Orders List -->
+      <div id="orderHistoryList" class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- Application Logic (JavaScript)                            -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. Game Catalog Data with Custom SVG Logos, Input Configs, and NPR Packages
+    const GAMES = [
+      {
+        id: 'freefire',
+        name: 'Free Fire',
+        publisher: 'Garena',
+        badge: 'HOT',
+        badgeColor: 'bg-rose-500 text-white',
+        currencyName: 'Diamonds',
+        subtitle: 'Instant UID Top-Up • Global / SG / Nepal Server',
+        helperText: 'Open Free Fire, tap your profile avatar in the top-left corner. Your numeric Player UID (8–12 digits) is shown right under your nickname.',
+        gradient: 'from-amber-500 to-orange-600',
+        svg: `<svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L15 8L21 9L17 14L18 20L12 17L6 20L7 14L3 9L9 8L12 2Z" fill="currentColor" fill-opacity="0.25"/></svg>`,
+        inputs: [
+          { key: 'uid', label: 'Player UID', placeholder: 'e.g. 2481940219', type: 'text', required: true }
+        ],
+        sampleNicknames: ['PRO_GAMER_NP', 'KATHMANDU_KING', 'EVEREST_FF', 'GORKHA_SNIPER'],
+        packages: [
+          { id: 'ff-25', name: '25 Diamonds', bonus: '+0 Bonus', price: 35 },
+          { id: 'ff-50', name: '50 Diamonds', bonus: '+5 Bonus', price: 65 },
+          { id: 'ff-115', name: '115 Diamonds', bonus: '+10 Bonus', price: 135, popular: true },
+          { id: 'ff-240', name: '240 Diamonds', bonus: '+24 Bonus', price: 270 },
+          { id: 'ff-610', name: '610 Diamonds', bonus: '+61 Bonus', price: 670 },
+          { id: 'ff-weekly', name: 'Weekly Membership', bonus: '450 Total 💎', price: 210, popular: true },
+          { id: 'ff-monthly', name: 'Monthly Membership', bonus: '2600 Total 💎', price: 1050 }
+        ]
+      },
+      {
+        id: 'pubg',
+        name: 'PUBG Mobile',
+        publisher: 'Level Infinite',
+        badge: 'POPULAR',
+        badgeColor: 'bg-amber-500 text-slate-950',
+        currencyName: 'UC (Unknown Cash)',
+        subtitle: 'Global Version Direct Character ID Top-Up',
+        helperText: 'Tap your profile picture in the top-left corner of the PUBG Mobile lobby. Your numeric Character ID is displayed above your avatar.',
+        gradient: 'from-yellow-500 to-amber-600',
+        svg: `<svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>`,
+        inputs: [
+          { key: 'uid', label: 'Character ID', placeholder: 'e.g. 5184920381', type: 'text', required: true }
+        ],
+        sampleNicknames: ['NEPALI_THUNDER', 'POKHARA_OP', 'HIMALAYAN_BOT', 'YETI_CLUTCH'],
+        packages: [
+          { id: 'pubg-60', name: '60 UC', bonus: 'Instant', price: 135 },
+          { id: 'pubg-325', name: '300 + 25 UC', bonus: '+25 Free UC', price: 660, popular: true },
+          { id: 'pubg-660', name: '600 + 60 UC', bonus: 'Royale Pass', price: 1310, popular: true },
+          { id: 'pubg-1800', name: '1500 + 300 UC', bonus: '+300 Free UC', price: 3250 },
+          { id: 'pubg-3850', name: '3000 + 850 UC', bonus: '+850 Free UC', price: 6490 },
+          { id: 'pubg-8100', name: '6000 + 2100 UC', bonus: '+2100 Free UC', price: 12900 }
+        ]
+      },
+      {
+        id: 'mlbb',
+        name: 'Mobile Legends',
+        publisher: 'Moonton',
+        badge: 'FAST',
+        badgeColor: 'bg-cyan-500 text-slate-950',
+        currencyName: 'Diamonds',
+        subtitle: 'User ID + Zone ID Instant Recharge',
+        helperText: 'Tap your avatar in the top-left corner of MLBB. You will see your User ID followed by a 4-digit Zone ID in parentheses, e.g., 12345678 (2045).',
+        gradient: 'from-blue-500 to-indigo-600',
+        svg: `<svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>`,
+        inputs: [
+          { key: 'uid', label: 'User ID', placeholder: 'e.g. 49201842', type: 'text', required: true },
+          { key: 'zoneId', label: 'Zone ID', placeholder: 'e.g. 2045', type: 'text', required: true }
+        ],
+        sampleNicknames: ['CHOU_GOD_NP', 'LALITPUR_MAGE', 'GUSION_PRO', 'MYTHIC_GLORY_NP'],
+        packages: [
+          { id: 'ml-56', name: '50 + 6 Diamonds', bonus: '+6 Bonus', price: 125 },
+          { id: 'ml-112', name: '100 + 12 Diamonds', bonus: '+12 Bonus', price: 245, popular: true },
+          { id: 'ml-275', name: '250 + 25 Diamonds', bonus: '+25 Bonus', price: 590 },
+          { id: 'ml-565', name: '500 + 65 Diamonds', bonus: '+65 Bonus', price: 1180, popular: true },
+          { id: 'ml-twilight', name: 'Weekly Diamond Pass', bonus: '220 Total 💎', price: 240 }
+        ]
+      },
+      {
+        id: 'valorant',
+        name: 'Valorant',
+        publisher: 'Riot Games',
+        badge: 'SEA / AP',
+        badgeColor: 'bg-red-500 text-white',
+        currencyName: 'Valorant Points (VP)',
+        subtitle: 'Riot ID Direct Top-Up (Nepal / AP Region)',
+        helperText: 'Hover over your player card in the Valorant lobby to view your Riot ID and Tagline (for example: NepaliJett#NP1).',
+        gradient: 'from-rose-500 to-red-700',
+        svg: `<svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 5l8 14h4L8 5H4zM20 5l-5 9h-4l5-9h4z"/></svg>`,
+        inputs: [
+          { key: 'uid', label: 'Riot ID (Name#Tag)', placeholder: 'e.g. NepaliJett#NP1', type: 'text', required: true }
+        ],
+        sampleNicknames: ['NepaliJett#NP1', 'RadiantKTM#777', 'OmenShadow#NP', 'VandalKing#101'],
+        packages: [
+          { id: 'val-475', name: '475 VP', bonus: 'AP Region', price: 620 },
+          { id: 'val-1000', name: '1000 VP', bonus: '+50 Bonus VP', price: 1240, popular: true },
+          { id: 'val-2050', name: '2050 VP', bonus: '+150 Bonus VP', price: 2450, popular: true },
+          { id: 'val-3650', name: '3650 VP', bonus: '+350 Bonus VP', price: 4290 },
+          { id: 'val-5350', name: '5350 VP', bonus: '+600 Bonus VP', price: 6150 }
+        ]
+      },
+      {
+        id: 'roblox',
+        name: 'Roblox',
+        publisher: 'Roblox Corp',
+        badge: 'DIGITAL',
+        badgeColor: 'bg-slate-200 text-slate-950',
+        currencyName: 'Robux',
+        subtitle: 'Official Digital Robux Voucher / Direct Credit',
+        helperText: 'Enter your exact Roblox Username (not Display Name). Double-check spelling before verifying.',
+        gradient: 'from-emerald-500 to-teal-700',
+        svg: `<svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="5" width="14" height="14" rx="2" transform="rotate(12 12 12)"/><rect x="10" y="10" width="4" height="4" transform="rotate(12 12 12)"/></svg>`,
+        inputs: [
+          { key: 'uid', label: 'Roblox Username', placeholder: 'e.g. BuilderNepali99', type: 'text', required: true }
+        ],
+        sampleNicknames: ['BuilderNepali99', 'BloxMasterNP', 'KathmanduObby', 'RobuxKingNP'],
+        packages: [
+          { id: 'rbx-400', name: '400 Robux', bonus: 'Instant Pin', price: 690 },
+          { id: 'rbx-800', name: '800 Robux', bonus: 'Most Popular', price: 1350, popular: true },
+          { id: 'rbx-1700', name: '1,700 Robux', bonus: '+100 Bonus', price: 2690 },
+          { id: 'rbx-4500', name: '4,500 Robux', bonus: '+500 Bonus', price: 6650 }
+        ]
+      },
+      {
+        id: 'garena',
+        name: 'Garena Shells',
+        publisher: 'Garena SG/MY',
+        badge: 'VOUCHER',
+        badgeColor: 'bg-purple-500 text-white',
+        currencyName: 'Shells PIN',
+        subtitle: 'Instant E-PIN Code Delivered on Screen & SMS',
+        helperText: 'Enter your Player ID or Email where you want the Garena Shells E-PIN voucher code delivered.',
+        gradient: 'from-purple-500 to-fuchsia-700',
+        svg: `<svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg>`,
+        inputs: [
+          { key: 'uid', label: 'Account ID / Email for PIN', placeholder: 'e.g. gamer@gmail.com', type: 'text', required: true }
+        ],
+        sampleNicknames: ['Verified_Voucher_User', 'Garena_Member_NP'],
+        packages: [
+          { id: 'gs-140', name: '140 Garena Shells', bonus: 'SG/MY PIN', price: 320 },
+          { id: 'gs-280', name: '280 Garena Shells', bonus: 'SG/MY PIN', price: 630, popular: true },
+          { id: 'gs-700', name: '700 Garena Shells', bonus: 'SG/MY PIN', price: 1550 },
+          { id: 'gs-1400', name: '1,400 Garena Shells', bonus: 'SG/MY PIN', price: 3080 }
+        ]
+      }
+    ];
+
+    // 2. Nepali Payment Wallets
+    const PAYMENT_METHODS = [
+      {
+        id: 'esewa',
+        name: 'eSewa Mobile Wallet',
+        tag: 'Instant Auto-Verify',
+        accentBorder: 'border-emerald-500',
+        accentBg: 'bg-emerald-500/15',
+        badgeColor: 'bg-emerald-500 text-slate-950',
+        logoHtml: `<div class="w-10 h-10 rounded-xl bg-[#60bb46] flex items-center justify-center font-black text-white text-sm tracking-tighter shadow">eSewa</div>`
+      },
+      {
+        id: 'khalti',
+        name: 'Khalti Digital Wallet',
+        tag: 'Fast & Reliable',
+        accentBorder: 'border-purple-500',
+        accentBg: 'bg-purple-500/15',
+        badgeColor: 'bg-purple-500 text-white',
+        logoHtml: `<div class="w-10 h-10 rounded-xl bg-[#5c2d91] flex items-center justify-center font-black text-white text-xs tracking-tight shadow">khalti</div>`
+      },
+      {
+        id: 'imepay',
+        name: 'IME Pay Wallet',
+        tag: 'Zero Fee',
+        accentBorder: 'border-rose-500',
+        accentBg: 'bg-rose-500/15',
+        badgeColor: 'bg-rose-500 text-white',
+        logoHtml: `<div class="w-10 h-10 rounded-xl bg-[#ed1c24] flex items-center justify-center font-black text-white text-xs tracking-tight shadow">IME</div>`
+      },
+      {
+        id: 'fonepay',
+        name: 'Fonepay / Mobile Banking QR',
+        tag: 'All Nepali Banks',
+        accentBorder: 'border-red-500',
+        accentBg: 'bg-red-500/15',
+        badgeColor: 'bg-red-600 text-white',
+        logoHtml: `<div class="w-10 h-10 rounded-xl bg-slate-900 border border-red-500/50 flex items-center justify-center font-black text-red-500 text-[11px] tracking-tight shadow">fonepay</div>`
+      }
+    ];
+
+    // 3. Application State
+    let state = {
+      selectedGameId: 'freefire',
+      selectedPackageId: 'ff-115',
+      selectedPaymentId: 'esewa',
+      playerInputs: { uid: '', zoneId: '' },
+      isVerified: false,
+      verifiedNickname: '',
+      promoCode: '',
+      discountPercent: 0,
+      currentOrder: null,
+      orders: []
+    };
+
+    // Load saved orders from localStorage if available
+    try {
+      const saved = localStorage.getItem('kheltopup_orders');
+      if (saved) {
+        state.orders = JSON.parse(saved);
+      } else {
+        // Seed one demo completed order so Track Order feels alive immediately
+        state.orders = [
+          {
+            orderId: 'KTU-79412',
+            gameName: 'Free Fire',
+            playerDisplay: '2481940219 (PRO_GAMER_NP)',
+            packageName: '115 Diamonds',
+            paymentName: 'eSewa Mobile Wallet',
+            total: 135,
+            status: 'Completed - Delivered in 12s',
+            timestamp: 'Today, 08:42 PM'
+          }
+        ];
+      }
+    } catch (e) {
+      state.orders = [];
+    }
+
+    // Helper: Get active game object
+    function getActiveGame() {
+      return GAMES.find(g => g.id === state.selectedGameId) || GAMES[0];
+    }
+
+    // Helper: Get active package object
+    function getActivePackage() {
+      const game = getActiveGame();
+      return game.packages.find(p => p.id === state.selectedPackageId) || null;
+    }
+
+    // Helper: Get active payment method
+    function getActivePayment() {
+      return PAYMENT_METHODS.find(m => m.id === state.selectedPaymentId) || PAYMENT_METHODS[0];
+    }
+
+    // Helper: Format NPR Currency
+    function formatNPR(amount) {
+      return 'Rs. ' + Math.round(amount).toLocaleString('en-NP');
+    }
+
+    // Toast Notification (Replaces native alert)
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-100',
+        error: 'bg-rose-950/95 border-rose-500/50 text-rose-100',
+        info: 'bg-slate-900/95 border-cyan-500/50 text-slate-100'
+      };
+      const icon = type === 'success'
+        ? `<svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
+        : type === 'error'
+        ? `<svg class="w-5 h-5 text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`
+        : `<svg class="w-5 h-5 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+
+      toast.className = `pointer-events-auto flex items-center gap-3 p-3.5 rounded-2xl border shadow-2xl backdrop-blur-md text-xs sm:text-sm font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `${icon}<span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    // Render Games Grid
+    function renderGamesGrid() {
+      const grid = document.getElementById('gamesGrid');
+      grid.innerHTML = GAMES.map(game => {
+        const isSelected = game.id === state.selectedGameId;
+        return `
+          <button
+            type="button"
+            onclick="selectGame('${game.id}')"
+            class="glass-card glass-card-hover relative text-left p-3.5 sm:p-4 rounded-2xl flex flex-col items-center text-center group transition-all ${
+              isSelected
+                ? 'ring-2 ring-emerald-400 bg-slate-900/95 border-emerald-500/50 shadow-lg shadow-emerald-500/15'
+                : 'opacity-85 hover:opacity-100'
+            }"
+          >
+            ${game.badge ? `<span class="absolute top-2.5 right-2.5 text-[10px] font-black px-2 py-0.5 rounded-full ${game.badgeColor} shadow-sm">${game.badge}</span>` : ''}
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br ${game.gradient} flex items-center justify-center shadow-lg mb-3 group-hover:scale-105 transition-transform">
+              ${game.svg}
+            </div>
+            <h3 class="font-extrabold text-xs sm:text-sm text-white line-clamp-1">${game.name}</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${game.currencyName}</p>
+            ${isSelected ? `<span class="mt-2 inline-block w-6 h-1 rounded-full bg-emerald-400"></span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Select Game Handler
+    function selectGame(gameId) {
+      state.selectedGameId = gameId;
+      const game = getActiveGame();
+      // Default to popular package or first package
+      const defaultPkg = game.packages.find(p => p.popular) || game.packages[0];
+      state.selectedPackageId = defaultPkg ? defaultPkg.id : null;
+      state.playerInputs = { uid: '', zoneId: '' };
+      state.isVerified = false;
+      state.verifiedNickname = '';
+
+      document.getElementById('verifiedPlayerBanner').classList.add('hidden');
+      document.getElementById('uidHelperBox').classList.add('hidden');
+
+      renderGamesGrid();
+      renderActiveGameHeader();
+      renderPlayerInputs();
+      renderPackagesGrid();
+      renderPaymentMethods();
+      updateOrderSummary();
+    }
+
+    // Render Active Game Banner
+    function renderActiveGameHeader() {
+      const game = getActiveGame();
+      const iconEl = document.getElementById('activeGameIcon');
+      iconEl.className = `w-14 h-14 rounded-2xl bg-gradient-to-br ${game.gradient} flex items-center justify-center shrink-0 shadow-lg`;
+      iconEl.innerHTML = game.svg;
+
+      document.getElementById('activeGameTitle').textContent = game.name;
+      document.getElementById('activeGamePublisher').textContent = game.publisher;
+      document.getElementById('activeGameSubtitle').textContent = game.subtitle;
+      document.getElementById('uidHelperText').textContent = game.helperText;
+      document.getElementById('currencyUnitBadge').textContent = game.currencyName;
+    }
+
+    // Toggle Helper Tooltip
+    function toggleUidHelper() {
+      const box = document.getElementById('uidHelperBox');
+      box.classList.toggle('hidden');
+    }
+
+    // Render Dynamic Step 1 Inputs
+    function renderPlayerInputs() {
+      const game = getActiveGame();
+      const container = document.getElementById('playerInputsContainer');
+      const hasTwoInputs = game.inputs.length > 1;
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 ${hasTwoInputs ? 'sm:grid-cols-12' : 'sm:grid-cols-12'} gap-3 items-end">
+          ${game.inputs.map((inp, idx) => {
+            const colSpan = hasTwoInputs ? (idx === 0 ? 'sm:col-span-5' : 'sm:col-span-4') : 'sm:col-span-8';
+            return `
+              <div class="${colSpan}">
+                <label for="input_${inp.key}" class="block text-xs font-semibold text-slate-300 mb-1.5">${inp.label} <span class="text-rose-400">*</span></label>
+                <input
+                  id="input_${inp.key}"
+                  type="${inp.type}"
+                  value="${state.playerInputs[inp.key] || ''}"
+                  oninput="handlePlayerInputChange('${inp.key}', this.value)"
+                  placeholder="${inp.placeholder}"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm text-white placeholder-slate-500 outline-none transition-all font-mono"
+                />
+              </div>
+            `;
+          }).join('')}
+          <div class="${hasTwoInputs ? 'sm:col-span-3' : 'sm:col-span-4'}">
+            <button
+              type="button"
+              id="verifyUidBtn"
+              onclick="verifyPlayerId()"
+              class="w-full py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/40 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-1.5"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <span>Verify ID</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Handle Input Typing
+    function handlePlayerInputChange(key, value) {
+      state.playerInputs[key] = value.trim();
+      if (state.isVerified) {
+        state.isVerified = false;
+        state.verifiedNickname = '';
+        document.getElementById('verifiedPlayerBanner').classList.add('hidden');
+      }
+      updateOrderSummary();
+    }
+
+    // Simulate Player ID Verification
+    function verifyPlayerId() {
+      const game = getActiveGame();
+      const uid = state.playerInputs.uid;
+      const zoneId = state.playerInputs.zoneId;
+
+      if (!uid || uid.length < 4) {
+        showToast(`Please enter a valid ${game.inputs[0].label} first.`, 'error');
+        return;
+      }
+      if (game.inputs.length > 1 && (!zoneId || zoneId.length < 2)) {
+        showToast('Please enter your Zone ID as well.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('verifyUidBtn');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg><span>Checking...</span>`;
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+
+        // Deterministic yet realistic nickname selection based on UID
+        const pool = game.sampleNicknames;
+        const hash = uid.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+        const nick = pool[hash % pool.length];
+
+        state.isVerified = true;
+        state.verifiedNickname = nick;
+
+        document.getElementById('verifiedNickname').textContent = nick;
+        document.getElementById('verifiedRegion').textContent = game.id === 'mlbb' ? `Zone: ${zoneId}` : 'Server: Nepal / SG';
+        document.getElementById('verifiedPlayerBanner').classList.remove('hidden');
+
+        showToast(`Verified IGN: ${nick}`, 'success');
+        updateOrderSummary();
+      }, 450);
+    }
+
+    // Render Step 2 Packages Grid
+    function renderPackagesGrid() {
+      const game = getActiveGame();
+      const grid = document.getElementById('packagesGrid');
+
+      grid.innerHTML = game.packages.map(pkg => {
+        const isSelected = pkg.id === state.selectedPackageId;
+        return `
+          <button
+            type="button"
+            onclick="selectPackage('${pkg.id}')"
+            class="relative text-left p-3.5 sm:p-4 rounded-2xl border transition-all flex flex-col justify-between ${
+              isSelected
+                ? 'bg-emerald-500/12 border-emerald-400 ring-2 ring-emerald-400/40 shadow-lg shadow-emerald-500/10'
+                : 'bg-slate-900/75 border-slate-800 hover:border-slate-600'
+            }"
+          >
+            ${pkg.popular ? `<span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase tracking-wide shadow">Best Value</span>` : ''}
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm sm:text-base font-extrabold text-white">${pkg.name}</span>
+              </div>
+              <p class="text-[11px] font-medium text-emerald-400 mt-0.5">${pkg.bonus}</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between">
+              <span class="text-sm sm:text-base font-black ${isSelected ? 'text-emerald-300' : 'text-amber-300'}">${formatNPR(pkg.price)}</span>
+              <span class="w-4 h-4 rounded-full border flex items-center justify-center ${isSelected ? 'border-emerald-400 bg-emerald-400' : 'border-slate-600'}">
+                ${isSelected ? `<svg class="w-2.5 h-2.5 text-slate-950" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>` : ''}
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectPackage(pkgId) {
+      state.selectedPackageId = pkgId;
+      renderPackagesGrid();
+      renderPaymentMethods();
+      updateOrderSummary();
+    }
+
+    // Calculate Final Payable Amount
+    function calculateTotals() {
+      const pkg = getActivePackage();
+      const subtotal = pkg ? pkg.price : 0;
+      const discount = state.discountPercent > 0 ? Math.round((subtotal * state.discountPercent) / 100) : 0;
+      const total = Math.max(0, subtotal - discount);
+      return { subtotal, discount, total };
+    }
+
+    // Render Step 3 Payment Methods
+    function renderPaymentMethods() {
+      const { total } = calculateTotals();
+      const grid = document.getElementById('paymentMethodsGrid');
+
+      grid.innerHTML = PAYMENT_METHODS.map(method => {
+        const isSelected = method.id === state.selectedPaymentId;
+        return `
+          <button
+            type="button"
+            onclick="selectPaymentMethod('${method.id}')"
+            class="p-3.5 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 ${
+              isSelected
+                ? `${method.accentBg} ${method.accentBorder} ring-2 ring-emerald-400/30`
+                : 'bg-slate-900/75 border-slate-800 hover:border-slate-600'
+            }"
+          >
+            <div class="flex items-center gap-3">
+              ${method.logoHtml}
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-white">${method.name}</p>
+                <span class="inline-block text-[10px] font-semibold text-slate-300 mt-0.5">${method.tag}</span>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="block text-xs sm:text-sm font-black text-white">${formatNPR(total)}</span>
+              <span class="text-[10px] text-emerald-400 font-semibold">${isSelected ? 'Selected' : 'Pay'}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectPaymentMethod(methodId) {
+      state.selectedPaymentId = methodId;
+      renderPaymentMethods();
+      updateOrderSummary();
+    }
+
+    // Apply Promo Code (NEPAL10 -> 10% OFF)
+    function applyPromoCode() {
+      const input = document.getElementById('promoInput');
+      const feedback = document.getElementById('promoFeedback');
+      const code = input.value.trim().toUpperCase();
+
+      if (!code) {
+        state.promoCode = '';
+        state.discountPercent = 0;
+        feedback.classList.add('hidden');
+        renderPaymentMethods();
+        updateOrderSummary();
+        return;
+      }
+
+      if (code === 'NEPAL10' || code === 'KHEL10') {
+        state.promoCode = code;
+        state.discountPercent = 10;
+        feedback.textContent = `Promo "${code}" applied! You saved 10%.`;
+        feedback.className = 'text-[11px] mt-1.5 text-emerald-400 font-semibold block';
+        showToast(`Promo code ${code} applied (10% OFF)!`, 'success');
+      } else {
+        state.promoCode = '';
+        state.discountPercent = 0;
+        feedback.textContent = 'Invalid promo code. Try NEPAL10 for 10% OFF.';
+        feedback.className = 'text-[11px] mt-1.5 text-rose-400 font-semibold block';
+        showToast('Invalid promo code. Try NEPAL10!', 'error');
+      }
+
+      renderPaymentMethods();
+      updateOrderSummary();
+    }
+
+    // Update Sticky Order Summary
+    function updateOrderSummary() {
+      const game = getActiveGame();
+      const pkg = getActivePackage();
+      const payment = getActivePayment();
+      const { discount, total } = calculateTotals();
+
+      document.getElementById('summaryGame').textContent = game.name;
+
+      // Player display
+      const uid = state.playerInputs.uid;
+      const zoneId = state.playerInputs.zoneId;
+      let playerText = 'Not entered';
+      if (uid) {
+        playerText = game.id === 'mlbb' && zoneId ? `${uid} (${zoneId})` : uid;
+        if (state.isVerified && state.verifiedNickname) {
+          playerText = `${state.verifiedNickname}`;
+        }
+      }
+      document.getElementById('summaryPlayer').textContent = playerText;
+
+      document.getElementById('summaryPackage').textContent = pkg ? pkg.name : 'Select a package';
+      document.getElementById('summaryPayment').textContent = payment.name.split(' ')[0];
+
+      const discountRow = document.getElementById('summaryDiscountRow');
+      if (discount > 0) {
+        discountRow.classList.remove('hidden');
+        document.getElementById('summaryPromoLabel').textContent = state.promoCode;
+        document.getElementById('summaryDiscount').textContent = `- ${formatNPR(discount)}`;
+      } else {
+        discountRow.classList.add('hidden');
+      }
+
+      document.getElementById('summaryTotal').textContent = formatNPR(total);
+      updateOrderBadgeCount();
+    }
+
+    // Generate Clean SVG QR Code Matrix for Checkout Modal
+    function generateQrSvg(seedText) {
+      const size = 21;
+      let hash = 0;
+      for (let i = 0; i < seedText.length; i++) {
+        hash = ((hash << 5) - hash) + seedText.charCodeAt(i);
+        hash |= 0;
+      }
+
+      let rects = '';
+      const isFinder = (r, c) => {
+        return (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+      };
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (isFinder(r, c)) continue;
+          const val = Math.abs(Math.sin(hash + r * 31 + c * 17));
+          if (val > 0.48) {
+            rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#0f172a"/>`;
+          }
+        }
+      }
+
+      const finderPattern = (x, y) => `
+        <rect x="${x}" y="${y}" width="7" height="7" fill="#0f172a"/>
+        <rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#ffffff"/>
+        <rect x="${x + 2}" y="${y + 2}" width="3" height="3" fill="#0f172a"/>
+      `;
+
+      return `
+        <svg viewBox="0 0 ${size} ${size}" class="w-full h-full shape-rendering-crispEdges">
+          <rect width="${size}" height="${size}" fill="#ffffff"/>
+          ${finderPattern(0, 0)}
+          ${finderPattern(size - 7, 0)}
+          ${finderPattern(0, size - 7)}
+          ${rects}
+        </svg>
+      `;
+    }
+
+    // Validate & Open Checkout QR Modal
+    function initiateCheckout() {
+      const game = getActiveGame();
+      const pkg = getActivePackage();
+      const payment = getActivePayment();
+      const { total } = calculateTotals();
+
+      if (!state.playerInputs.uid || state.playerInputs.uid.length < 3) {
+        showToast(`Please enter your ${game.inputs[0].label} in Step 1.`, 'error');
+        document.getElementById(`input_${game.inputs[0].key}`)?.focus();
+        return;
+      }
+
+      if (game.inputs.length > 1 && (!state.playerInputs.zoneId || state.playerInputs.zoneId.length < 2)) {
+        showToast('Please enter your Zone ID in Step 1.', 'error');
+        document.getElementById('input_zoneId')?.focus();
+        return;
+      }
+
+      if (!pkg) {
+        showToast('Please select a recharge package in Step 2.', 'error');
+        return;
+      }
+
+      // Auto-resolve nickname if user didn't click Verify ID
+      if (!state.isVerified) {
+        const pool = game.sampleNicknames;
+        const hash = state.playerInputs.uid.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+        state.verifiedNickname = pool[hash % pool.length];
+        state.isVerified = true;
+      }
+
+      const randomNum = Math.floor(10000 + Math.random() * 90000);
+      const orderId = `KTU-${randomNum}`;
+      const playerFull = game.id === 'mlbb'
+        ? `${state.playerInputs.uid} (${state.playerInputs.zoneId})`
+        : state.playerInputs.uid;
+
+      state.currentOrder = {
+        orderId,
+        gameName: game.name,
+        playerId: playerFull,
+        nickname: state.verifiedNickname,
+        playerDisplay: `${playerFull} (${state.verifiedNickname})`,
+        packageName: pkg.name,
+        paymentName: payment.name,
+        total
+      };
+
+      // Populate Modal Gateway View
+      document.getElementById('modalWalletBadge').textContent = `${payment.name.split(' ')[0]} QR`;
+      document.getElementById('modalOrderId').textContent = `#${orderId}`;
+      document.getElementById('modalPayableAmount').textContent = formatNPR(total);
+      document.getElementById('modalPackageDesc').textContent = `${game.name} • ${pkg.name}`;
+      document.getElementById('modalScanWalletName').textContent = payment.name;
+      document.getElementById('modalPlayerSummary').textContent = playerFull;
+      document.getElementById('modalNicknameSummary').textContent = state.verifiedNickname;
+      document.getElementById('qrSvgContainer').innerHTML = generateQrSvg(orderId + total);
+
+      // Show Gateway View, Hide Success View
+      document.getElementById('paymentGatewayView').classList.remove('hidden');
+      document.getElementById('paymentSuccessView').classList.add('hidden');
+
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // Simulate Payment Success -> Receipt Screen + Save to Order History
+    function simulatePaymentSuccess() {
+      if (!state.currentOrder) return;
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const completedOrder = {
+        ...state.currentOrder,
+        status: 'Completed - Delivered in 11s',
+        timestamp: `Today, ${timeStr}`
+      };
+
+      state.orders.unshift(completedOrder);
+      try {
+        localStorage.setItem('kheltopup_orders', JSON.stringify(state.orders.slice(0, 20)));
+      } catch (e) {}
+
+      // Populate Receipt
+      document.getElementById('receiptOrderId').textContent = `#${completedOrder.orderId}`;
+      document.getElementById('receiptGame').textContent = completedOrder.gameName;
+      document.getElementById('receiptPlayer').textContent = completedOrder.playerDisplay;
+      document.getElementById('receiptPackage').textContent = completedOrder.packageName;
+      document.getElementById('receiptWallet').textContent = completedOrder.paymentName;
+      document.getElementById('receiptTotal').textContent = formatNPR(completedOrder.total);
+
+      document.getElementById('paymentGatewayView').classList.add('hidden');
+      document.getElementById('paymentSuccessView').classList.remove('hidden');
+
+      updateOrderBadgeCount();
+      showToast(`Order #${completedOrder.orderId} delivered successfully!`, 'success');
+    }
+
+    // Copy Order ID (Uses execCommand fallback for iFrame safety)
+    function copyReceiptOrderId() {
+      const text = document.getElementById('receiptOrderId').textContent.replace('#', '');
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Order ID ${text} copied to clipboard!`, 'success');
+      } catch (err) {
+        showToast('Could not copy Order ID.', 'error');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Track Order Modal Controls
+    function updateOrderBadgeCount() {
+      const badge = document.getElementById('orderCountBadge');
+      if (state.orders.length > 0) {
+        badge.textContent = state.orders.length;
+        badge.classList.remove('hidden');
+      }
+    }
+
+    function openTrackOrderModal() {
+      renderOrderHistory();
+      const modal = document.getElementById('trackOrderModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTrackOrderModal() {
+      const modal = document.getElementById('trackOrderModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderOrderHistory() {
+      const query = (document.getElementById('trackSearchInput')?.value || '').trim().toLowerCase();
+      const list = document.getElementById('orderHistoryList');
+
+      const filtered = state.orders.filter(o =>
+        o.orderId.toLowerCase().includes(query) ||
+        o.playerDisplay.toLowerCase().includes(query) ||
+        o.gameName.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-8 text-slate-400">
+            <p class="text-sm font-semibold text-slate-300">No matching orders found</p>
+            <p class="text-xs mt-1">Complete a top-up to see instant receipts here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = filtered.map(order => `
+        <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-extrabold text-cyan-400">#${order.orderId}</span>
+              <span class="text-[11px] text-slate-500">• ${order.timestamp}</span>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              ${order.status}
+            </span>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-bold text-white">${order.gameName} — <span class="text-amber-300">${order.packageName}</span></p>
+              <p class="text-xs text-slate-400 mt-0.5">Player: <span class="text-slate-200 font-medium">${order.playerDisplay}</span></p>
+            </div>
+            <div class="text-right">
+              <span class="text-sm font-black text-emerald-400">${formatNPR(order.total)}</span>
+              <span class="block text-[10px] text-slate-400">${order.paymentName.split(' ')[0]}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Collapsible FAQ Toggle
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const arrow = btn.querySelector('svg');
+      content.classList.toggle('hidden');
+      arrow.classList.toggle('rotate-180');
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGamesGrid();
+      renderActiveGameHeader();
+      renderPlayerInputs();
+      renderPackagesGrid();
+      renderPaymentMethods();
+      updateOrderSummary();
+    });
+  </script>
+</body>
+</html>
